@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Playground | CodeFlix</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+<div class="logo">
+
+<i class="fa-solid fa-code"></i>
+
+CodeFlix
+
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="courses.html">Courses</a></li>
+
+<li><a href="playground.html" class="active">Playground</a></li>
+
+<li><a href="tasks.html">Tasks</a></li>
+
+<li><a href="profile.html">Profile</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<a href="login.html" class="login-btn">
+
+Login
+
+</a>
+
+</header>
+
+<!-- Playground -->
+
+<section class="playground">
+
+<h1>Online Code Playground</h1>
+
+<p>
+
+Write your code, select a language, and click Run.
+
+</p>
+
+<div class="editor">
+
+<select id="language">
+
+<option>Python</option>
+
+<option>Java</option>
+
+<option>C</option>
+
+<option>C++</option>
+
+<option>JavaScript</option>
+
+<option>HTML</option>
+
+<option>CSS</option>
+
+</select>
+
+<textarea id="code" placeholder="Write your code here..."></textarea>
+
+<div class="editor-buttons">
+
+<button onclick="runCode()">
+
+<i class="fa-solid fa-play"></i>
+
+Run
+
+</button>
+
+<button onclick="clearCode()">
+
+<i class="fa-solid fa-trash"></i>
+
+Clear
+
+</button>
+
+<button onclick="copyCode()">
+
+<i class="fa-solid fa-copy"></i>
+
+Copy
+
+</button>
+
+<button onclick="downloadCode()">
+
+<i class="fa-solid fa-download"></i>
+
+Download
+
+</button>
+
+</div>
+
+<h2>Output</h2>
+
+<div id="output">
+
+Your output will appear here...
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Tips -->
+
+<section class="courses">
+
+<h2>Programming Tips</h2>
+
+<div class="course-container">
+
+<div class="course">
+
+<h3>Write Clean Code</h3>
+
+<p>
+
+Always use meaningful variable names.
+
+</p>
+
+</div>
+
+<div class="course">
+
+<h3>Practice Daily</h3>
+
+<p>
+
+Solve coding problems every day.
+
+</p>
+
+</div>
+
+<div class="course">
+
+<h3>Debug Carefully</h3>
+
+<p>
+
+Read errors before fixing them.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<p>
+
+© 2026 CodeFlix
+
+All Rights Reserved.
+
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+function clearCode(){
+
+document.getElementById("code").value="";
+
+document.getElementById("output").innerHTML="";
+
+}
+
+function copyCode(){
+
+let code=document.getElementById("code");
+
+code.select();
+
+document.execCommand("copy");
+
+alert("Code Copied");
+
+}
+
+function downloadCode(){
+
+let code=document.getElementById("code").value;
+
+let blob=new Blob([code],{type:"text/plain"});
+
+let a=document.createElement("a");
+
+a.href=URL.createObjectURL(blob);
+
+a.download="code.txt";
+
+a.click();
+
+}
+
+</script>
+
+</body>
+
+</html>

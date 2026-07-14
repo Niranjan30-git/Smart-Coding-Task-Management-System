@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Task Manager | CodeFlix</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+<div class="logo">
+<i class="fa-solid fa-code"></i>
+CodeFlix
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="courses.html">Courses</a></li>
+
+<li><a href="playground.html">Playground</a></li>
+
+<li><a href="tasks.html" class="active">Tasks</a></li>
+
+<li><a href="profile.html">Profile</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<a href="login.html" class="login-btn">
+
+Logout
+
+</a>
+
+</header>
+
+<!-- Banner -->
+
+<section class="banner">
+
+<h1>Task Management</h1>
+
+<p>
+
+Manage your coding tasks efficiently.
+
+</p>
+
+</section>
+
+<!-- Add Task -->
+
+<section class="tasks">
+
+<h2>My Tasks</h2>
+
+<div class="task-form">
+
+<input
+type="text"
+id="taskTitle"
+placeholder="Task Title">
+
+<input
+type="text"
+id="taskDescription"
+placeholder="Task Description">
+
+<button onclick="addTask()">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Task
+
+</button>
+
+</div>
+
+<!-- Search -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="taskSearch"
+placeholder="Search Task...">
+
+</div>
+
+<!-- Task List -->
+
+<div
+class="task-list"
+id="taskList">
+
+</div>
+
+</section>
+
+<!-- Dashboard -->
+
+<section class="stats">
+
+<div class="stat-box">
+
+<h2>20</h2>
+
+<span>Total Tasks</span>
+
+</div>
+
+<div class="stat-box">
+
+<h2>15</h2>
+
+<span>Completed</span>
+
+</div>
+
+<div class="stat-box">
+
+<h2>5</h2>
+
+<span>Pending</span>
+
+</div>
+
+<div class="stat-box">
+
+<h2>75%</h2>
+
+<span>Progress</span>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<p>
+
+© 2026 CodeFlix
+
+All Rights Reserved.
+
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+const taskSearch=document.getElementById("taskSearch");
+
+taskSearch.addEventListener("keyup",()=>{
+
+let value=taskSearch.value.toLowerCase();
+
+let cards=document.querySelectorAll(".task-card");
+
+cards.forEach(card=>{
+
+let text=card.innerText.toLowerCase();
+
+card.style.display=text.includes(value)?"block":"none";
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
